@@ -9,7 +9,7 @@ import torch
 import numpy as np
 import trimesh
 from PIL import Image
-from trellis2.pipelines import Trellis2TexturingPipeline
+from trellis.pipelines import TrellisTexturingPipeline
 
 
 MAX_SEED = np.iinfo(np.int32).max
@@ -89,7 +89,7 @@ def shapeimage_to_tex(
 
 with gr.Blocks(delete_cache=(600, 600)) as demo:
     gr.Markdown("""
-    ## Texturing a mesh with [TRELLIS.2](https://microsoft.github.io/TRELLIS.2)
+    ## Texturing a mesh with [TRELLIS](https://microsoft.github.io/TRELLIS)
     * Upload a mesh and corresponding reference image (preferably with an alpha-masked foreground object) and click Generate to create a textured 3D asset.
     """)
     
@@ -145,7 +145,7 @@ with gr.Blocks(delete_cache=(600, 600)) as demo:
 if __name__ == "__main__":
     os.makedirs(TMP_DIR, exist_ok=True)
 
-    pipeline = Trellis2TexturingPipeline.from_pretrained('microsoft/TRELLIS.2-4B', config_file="texturing_pipeline.json")
+    pipeline = TrellisTexturingPipeline.from_pretrained('microsoft/TRELLIS.2-4B', config_file="texturing_pipeline.json")
     pipeline.cuda()
     
     demo.launch()

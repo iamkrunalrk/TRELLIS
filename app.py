@@ -12,10 +12,10 @@ import numpy as np
 from PIL import Image
 import base64
 import io
-from trellis2.modules.sparse import SparseTensor
-from trellis2.pipelines import Trellis2ImageTo3DPipeline
-from trellis2.renderers import EnvMap
-from trellis2.utils import render_utils
+from trellis.modules.sparse import SparseTensor
+from trellis.pipelines import TrellisImageTo3DPipeline
+from trellis.renderers import EnvMap
+from trellis.utils import render_utils
 import o_voxel
 
 
@@ -516,7 +516,7 @@ def extract_glb(
 
 with gr.Blocks(delete_cache=(600, 600)) as demo:
     gr.Markdown("""
-    ## Image to 3D Asset with [TRELLIS.2](https://microsoft.github.io/TRELLIS.2)
+    ## Image to 3D Asset with [TRELLIS](https://microsoft.github.io/TRELLIS)
     * Upload an image (preferably with an alpha-masked foreground object) and click Generate to create a 3D asset.
     * Click Extract GLB to export and download the generated GLB file if you're satisfied with the result. Otherwise, try another time.
     """)
@@ -624,7 +624,7 @@ if __name__ == "__main__":
         icon = Image.open(MODES[i]['icon'])
         MODES[i]['icon_base64'] = image_to_base64(icon)
 
-    pipeline = Trellis2ImageTo3DPipeline.from_pretrained('microsoft/TRELLIS.2-4B')
+    pipeline = TrellisImageTo3DPipeline.from_pretrained('microsoft/TRELLIS.2-4B')
     pipeline.cuda()
     
     envmap = {

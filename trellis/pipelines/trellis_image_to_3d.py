@@ -10,9 +10,9 @@ from ..modules import image_feature_extractor
 from ..representations import Mesh, MeshWithVoxel
 
 
-class Trellis2ImageTo3DPipeline(Pipeline):
+class TrellisImageTo3DPipeline(Pipeline):
     """
-    Pipeline for inferring Trellis2 image-to-3D models.
+    Pipeline for inferring Trellis image-to-3D models.
 
     Args:
         models (dict[str, nn.Module]): The models to use in the pipeline.
@@ -79,7 +79,7 @@ class Trellis2ImageTo3DPipeline(Pipeline):
         self._device = 'cpu'
 
     @classmethod
-    def from_pretrained(cls, path: str, config_file: str = "pipeline.json") -> "Trellis2ImageTo3DPipeline":
+    def from_pretrained(cls, path: str, config_file: str = "pipeline.json") -> "TrellisImageTo3DPipeline":
         """
         Load a pretrained model.
 

@@ -15,9 +15,9 @@ import cv2
 import flex_gemm
 
 
-class Trellis2TexturingPipeline(Pipeline):
+class TrellisTexturingPipeline(Pipeline):
     """
-    Pipeline for inferring Trellis2 image-to-3D models.
+    Pipeline for inferring Trellis image-to-3D models.
 
     Args:
         models (dict[str, nn.Module]): The models to use in the pipeline.
@@ -66,7 +66,7 @@ class Trellis2TexturingPipeline(Pipeline):
         self._device = 'cpu'
 
     @classmethod
-    def from_pretrained(cls, path: str, config_file: str = "pipeline.json") -> "Trellis2TexturingPipeline":
+    def from_pretrained(cls, path: str, config_file: str = "pipeline.json") -> "TrellisTexturingPipeline":
         """
         Load a pretrained model.
 

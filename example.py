@@ -5,9 +5,9 @@ import cv2
 import imageio
 from PIL import Image
 import torch
-from trellis2.pipelines import Trellis2ImageTo3DPipeline
-from trellis2.utils import render_utils
-from trellis2.renderers import EnvMap
+from trellis.pipelines import TrellisImageTo3DPipeline
+from trellis.utils import render_utils
+from trellis.renderers import EnvMap
 import o_voxel
 
 # 1. Setup Environment Map
@@ -17,7 +17,7 @@ envmap = EnvMap(torch.tensor(
 ))
 
 # 2. Load Pipeline
-pipeline = Trellis2ImageTo3DPipeline.from_pretrained("microsoft/TRELLIS.2-4B")
+pipeline = TrellisImageTo3DPipeline.from_pretrained("microsoft/TRELLIS.2-4B")
 pipeline.cuda()
 
 # 3. Load Image & Run
