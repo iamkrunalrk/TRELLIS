@@ -53,7 +53,7 @@ The pretrained model **TRELLIS.2-4B** from Hugging Face..
 
 | Model | Parameters | Resolution | Link |
 | :--- | :--- | :--- | :--- |
-| **TRELLIS.2-4B** | 4 Billion | 512³ - 1536³ | [Hugging Face](https://huggingface.co/microsoft/TRELLIS.2-4B) |
+| **TRELLIS.2-4B** | 4 Billion | 512³ - 1536³ | [Hugging Face] |
 
 
 ## 🚀 Usage
@@ -82,7 +82,7 @@ envmap = EnvMap(torch.tensor(
 ))
 
 # 2. Load Pipeline
-pipeline = TrellisImageTo3DPipeline.from_pretrained("microsoft/TRELLIS.2-4B")
+pipeline = TrellisImageTo3DPipeline.from_pretrained("iamkrunalrk/TRELLIS")
 pipeline.cuda()
 
 # 3. Load Image & Run
